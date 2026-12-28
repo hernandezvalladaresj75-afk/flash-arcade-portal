@@ -6,6 +6,7 @@ import logging
 from dataclasses import dataclass, replace
 from enum import Enum
 from threading import Lock
+from urllib.parse import quote
 
 logger = logging.getLogger(__name__)
 
@@ -35,7 +36,7 @@ class Game:
     @property
     def swf_url(self) -> str:
         """Devuelve la URL pública del archivo `.swf` servida por FastAPI."""
-        return f"/static/games/{self.swf_filename}"
+        return f"/static/games/{quote(self.swf_filename)}"
 
 
 @dataclass(frozen=True)
@@ -51,6 +52,41 @@ class _GameSeed:
 
 
 _CATALOG_SEEDS: tuple[_GameSeed, ...] = (
+    _GameSeed(
+        slug="animator-vs-animation",
+        title="Animator vs. Animation",
+        swf_filename="weebly_animator_vs_animation.swf",
+        category="Acción y Arcade",
+        description="Enfréntate a una figura de palo rebelde dentro de la interfaz de Flash usando herramientas de dibujo.",
+    ),
+    _GameSeed(
+        slug="bad-ice-cream",
+        title="Bad Ice Cream",
+        swf_filename="Bad Ice Cream (Nitrome).swf",
+        category="Arcade y Puzles",
+        description="Recoge todas las frutas del laberinto mientras creas y rompes bloques de hielo para esquivar enemigos.",
+    ),
+    _GameSeed(
+        slug="bad-ice-cream-2",
+        title="Bad Ice Cream 2",
+        swf_filename="Bad Ice Cream 2 (Nitrome).swf",
+        category="Arcade y Puzles",
+        description="Segunda entrega de Nitrome con nuevos laberintos helados, frutas, enemigos y modo cooperativo local.",
+    ),
+    _GameSeed(
+        slug="bad-ice-cream-3",
+        title="Bad Ice Cream 3",
+        swf_filename="Bad Ice Cream 3 (Nitrome).swf",
+        category="Arcade y Puzles",
+        description="Más niveles, mecánicas heladas y desafíos arcade para jugar solo o en pareja.",
+    ),
+    _GameSeed(
+        slug="bartender-the-right-mix",
+        title="Bartender: The Right Mix",
+        swf_filename="flash_therightmix.swf",
+        category="Simulación",
+        description="Combina bebidas, hielo y limón en la coctelera para preparar el cóctel perfecto y probar tu creación.",
+    ),
     _GameSeed(
         slug="bob-the-robber",
         title="Bob the Robber",
@@ -73,6 +109,13 @@ _CATALOG_SEEDS: tuple[_GameSeed, ...] = (
         description="Secuela de acción lateral con nuevas ubicaciones, enemigos y mejoras de combate.",
     ),
     _GameSeed(
+        slug="dragon-ball-z-devolution",
+        title="Dragon Ball Z Devolution",
+        swf_filename="dragonballzdevolution.swf",
+        category="Lucha",
+        description="Combates rápidos de Dragon Ball Z con transformaciones, ráfagas de ki y modos historia y versus.",
+    ),
+    _GameSeed(
         slug="earn-to-die",
         title="Earn to Die",
         swf_filename="earntodie.swf",
@@ -85,6 +128,13 @@ _CATALOG_SEEDS: tuple[_GameSeed, ...] = (
         swf_filename="earntodie2.swf",
         category="Conducción y Zombis",
         description="Rutas con múltiples niveles, nuevos vehículos y mayor destrucción en un apocalipsis zombi.",
+    ),
+    _GameSeed(
+        slug="extreme-pamplona",
+        title="Extreme Pamplona",
+        swf_filename="Extreme Pamplona.swf",
+        category="Plataformas",
+        description="Corre sin parar por distintos países esquivando obstáculos y persecuciones a toda velocidad.",
     ),
     _GameSeed(
         slug="fancy-pants-adventure",
@@ -101,6 +151,48 @@ _CATALOG_SEEDS: tuple[_GameSeed, ...] = (
         description="Combate callejero clásico con combos y movimientos especiales en escenarios urbanos.",
     ),
     _GameSeed(
+        slug="hobo-2-prison-brawl",
+        title="Hobo 2: Prison Brawl",
+        swf_filename="Hobo 2 - Prison Brawl.swf",
+        category="Beat 'em up",
+        description="Ábrete paso a golpes en una pelea masiva dentro de la prisión con nuevos combos.",
+    ),
+    _GameSeed(
+        slug="hobo-3-wanted",
+        title="Hobo 3: Wanted",
+        swf_filename="Hobo 3 - Wanted.swf",
+        category="Beat 'em up",
+        description="Tras escapar de la cárcel, enfréntate a la policía y al ejército en las calles de la ciudad.",
+    ),
+    _GameSeed(
+        slug="hobo-4-total-war",
+        title="Hobo 4: Total War",
+        swf_filename="Hobo 4 - Total War.swf",
+        category="Beat 'em up",
+        description="Guerra total contra soldados, tanques y armamento pesado con todo el arsenal de combos.",
+    ),
+    _GameSeed(
+        slug="hobo-5-space-brawl",
+        title="Hobo 5: Space Brawl",
+        swf_filename="Hobo 5 - Space Brawl.swf",
+        category="Beat 'em up",
+        description="Secuestrado por extraterrestres, recupera tus combos y pelea por sobrevivir en el espacio.",
+    ),
+    _GameSeed(
+        slug="hobo-6-hell",
+        title="Hobo 6: Hell",
+        swf_filename="Hobo 6 - Hell.swf",
+        category="Beat 'em up",
+        description="Desciende al inframundo y enfréntate a demonios y al mismo diablo en combate cuerpo a cuerpo.",
+    ),
+    _GameSeed(
+        slug="hobo-7-heaven",
+        title="Hobo 7: Heaven",
+        swf_filename="Hobo 7 - Heaven.swf",
+        category="Beat 'em up",
+        description="Cierre de la saga en las alturas combatiendo contra ejércitos celestiales y jefes finales.",
+    ),
+    _GameSeed(
         slug="jacksmith",
         title="Jacksmith",
         swf_filename="jacksmith.swf",
@@ -115,11 +207,116 @@ _CATALOG_SEEDS: tuple[_GameSeed, ...] = (
         description="Rescata a los clientes atrapados en mundos dulces saltando y derrotando enemigos.",
     ),
     _GameSeed(
+        slug="papas-bakeria",
+        title="Papa's Bakeria",
+        swf_filename="papa-s-bakeria.swf",
+        category="Estrategia y Gestión",
+        description="Hornea pasteles y tartas por encargo eligiendo masas, rellenos y decoraciones precisas.",
+    ),
+    _GameSeed(
+        slug="papas-burgeria",
+        title="Papa's Burgeria",
+        swf_filename="papa-s-burgeria.swf",
+        category="Estrategia y Gestión",
+        description="Asa carne al punto exacto y arma hamburguesas a pedido para conseguir las mejores propinas.",
+    ),
+    _GameSeed(
+        slug="papas-cheeseria",
+        title="Papa's Cheeseria",
+        swf_filename="papa-s-cheeseria.swf",
+        category="Estrategia y Gestión",
+        description="Prepara sándwiches de queso fundido a la plancha acompañados de papas fritas personalizadas.",
+    ),
+    _GameSeed(
+        slug="papas-cupcakeria",
+        title="Papa's Cupcakeria",
+        swf_filename="papa-s-cupcakeria.swf",
+        category="Estrategia y Gestión",
+        description="Hornea cupcakes festivos y decóralos con glaseados, siropes y toppings según cada orden.",
+    ),
+    _GameSeed(
+        slug="papas-donuteria",
+        title="Papa's Donuteria",
+        swf_filename="papa-s-donuteria.swf",
+        category="Estrategia y Gestión",
+        description="Fríe, rellena y glasea donas artesanales en la tienda del parque de atracciones.",
+    ),
+    _GameSeed(
         slug="papas-freezeria",
         title="Papa's Freezeria",
         swf_filename="papasfreezeria_v2.swf",
         category="Estrategia y Gestión",
         description="Prepara helados sundae personalizados bajo presión para satisfacer a cada cliente.",
+    ),
+    _GameSeed(
+        slug="papas-hot-doggeria",
+        title="Papa's Hot Doggeria",
+        swf_filename="papa-s-hot-doggeria.swf",
+        category="Estrategia y Gestión",
+        description="Atiende el puesto del estadio cocinando perritos calientes con bebidas y palomitas.",
+    ),
+    _GameSeed(
+        slug="papas-pancakeria",
+        title="Papa's Pancakeria",
+        swf_filename="papa-s-pancakeria.swf",
+        category="Estrategia y Gestión",
+        description="Prepara desayunos de panqueques, wafles y bebidas manteniendo el ritmo del restaurante.",
+    ),
+    _GameSeed(
+        slug="papas-pastaria",
+        title="Papa's Pastaria",
+        swf_filename="papa-s-pastaria.swf",
+        category="Estrategia y Gestión",
+        description="Cuece distintos tipos de pasta, añade salsas y acompaña cada plato con pan recién horneado.",
+    ),
+    _GameSeed(
+        slug="papas-pizzeria",
+        title="Papa's Pizzeria",
+        swf_filename="papa-s-pizzeria.swf",
+        category="Estrategia y Gestión",
+        description="El clásico de la saga: toma pedidos, coloca ingredientes, hornea y corta pizzas con precisión.",
+    ),
+    _GameSeed(
+        slug="papas-scooperia",
+        title="Papa's Scooperia",
+        swf_filename="papa-s-scooperia.swf",
+        category="Estrategia y Gestión",
+        description="Hornea galletas gigantes y sírvelas con bolas de helado y coberturas para cada cliente.",
+    ),
+    _GameSeed(
+        slug="papas-sushiria",
+        title="Papa's Sushiria",
+        swf_filename="papa-s-sushiria.swf",
+        category="Estrategia y Gestión",
+        description="Prepara arroz, enrolla sushi a la perfección y sirve té de burbujas en el restaurante de Papa.",
+    ),
+    _GameSeed(
+        slug="papas-taco-mia",
+        title="Papa's Taco Mia",
+        swf_filename="papa-s-taco-mia.swf",
+        category="Estrategia y Gestión",
+        description="Cocina carnes sazonadas y arma tacos crujientes o suaves al gusto de cada comensal.",
+    ),
+    _GameSeed(
+        slug="papas-wingeria",
+        title="Papa's Wingeria",
+        swf_filename="papa-s-wingeria.swf",
+        category="Estrategia y Gestión",
+        description="Fríe alitas de pollo, mézclalas con salsas y sírvelas ordenadamente con guarniciones.",
+    ),
+    _GameSeed(
+        slug="pc-breakdown",
+        title="PC Breakdown",
+        swf_filename="PC Breakdown.swf",
+        category="Acción y Arcade",
+        description="Clásico juego antiestrés para desahogarte golpeando y destrozando una computadora de oficina.",
+    ),
+    _GameSeed(
+        slug="plants-vs-zombies",
+        title="Plants vs. Zombies",
+        swf_filename="plants-vs-zombies.swf",
+        category="Estrategia y Gestión",
+        description="Defiende tu jardín colocando plantas estratégicas para frenar oleadas de zombis.",
     ),
     _GameSeed(
         slug="raft-wars",
@@ -164,11 +361,32 @@ _CATALOG_SEEDS: tuple[_GameSeed, ...] = (
         description="Quinta entrega de la serie manteniendo el estilo de acción y aventura.",
     ),
     _GameSeed(
+        slug="slenderman-saw-game",
+        title="Slenderman Saw Game",
+        swf_filename="Slenderman Saw Game.swf",
+        category="Aventura y Puzles",
+        description="Aventura gráfica de escape donde deberás resolver acertijos y usar objetos para derrotar a Pigsaw.",
+    ),
+    _GameSeed(
+        slug="sticks-fight",
+        title="Sticks Fight",
+        swf_filename="sticksfight.swf",
+        category="Lucha",
+        description="Peleas intensas entre figuras de palo con movimientos rápidos y estilo clásico de Flash.",
+    ),
+    _GameSeed(
         slug="super-smash-flash",
         title="Super Smash Flash",
         swf_filename="supersmashflash.swf",
         category="Lucha",
         description="Combates de arena estilo crossover con personajes icónicos y modos multijugador local.",
+    ),
+    _GameSeed(
+        slug="superfighters",
+        title="Superfighters",
+        swf_filename="superfighters-game.swf",
+        category="Acción y Shooter",
+        description="Combates frenéticos en arena 2D con armas de fuego, explosivos y lucha cuerpo a cuerpo.",
     ),
     _GameSeed(
         slug="tequila-zombies-2",
